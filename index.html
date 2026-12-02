@@ -13,7 +13,7 @@ a{color:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
 header{padding:22px 0;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{display:flex;align-items:center;gap:13px}.mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#bb8cff,#7131ca);display:grid;place-items:center;font-size:21px;font-weight:900;box-shadow:0 8px 28px #7a3ed455}.brand strong{display:block;font-size:19px;line-height:1.2}.brand small{color:var(--muted);font-size:13px}
 .navlinks{display:flex;gap:22px;align-items:center}.navlinks a{text-decoration:none;color:#d4cde2;font-size:14px}.navlinks a:hover{color:white}
-.hero{padding:92px 0 76px;max-width:850px}.eyebrow{color:#c6a7ff;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:850}
+.hero{padding:78px 0 70px;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,1.03fr);align-items:center;gap:44px}.hero-copy{min-width:0}.hero-showcase{min-width:0;position:relative}.eyebrow{color:#c6a7ff;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:850}
 h1{font-size:clamp(42px,6.5vw,72px);line-height:1.04;letter-spacing:-.045em;margin:17px 0 22px}.lead{color:#d2ccdf;font-size:19px;max-width:740px;margin:0}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;text-decoration:none;padding:13px 20px;border-radius:11px;font-weight:800}.primary{background:linear-gradient(135deg,#b17cff,#7740d6);color:white;box-shadow:0 8px 24px #7538d433}.secondary{border:1px solid #625678;color:white}
 .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:#d4cde1;font-size:13px}
@@ -23,7 +23,24 @@ h1{font-size:clamp(42px,6.5vw,72px);line-height:1.04;letter-spacing:-.045em;marg
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border:1px solid var(--line);border-radius:14px;padding:19px;background:#191721}.step b{display:block;color:#c29dff;font-size:13px;margin-bottom:8px}.step span{font-weight:750}
 .download{border:1px solid #5b4778;border-radius:20px;padding:30px;background:radial-gradient(ellipse at 100% 0%,#52327477,transparent 50%),var(--panel);display:flex;justify-content:space-between;align-items:center;gap:22px}.download h2{font-size:30px;margin:5px 0}.download p{color:var(--muted);margin:0}.download .actions{margin:0;flex-shrink:0}
 footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 34px;color:#aaa4b8;font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:760px){.wrap{width:min(100% - 30px,620px)}.navlinks{display:none}.hero{padding:64px 0 50px}.gallery,.features{grid-template-columns:1fr}.shot.wide{grid-column:auto}.steps{grid-template-columns:repeat(2,1fr)}.section{padding:42px 0}.section-head{display:block}.download{display:block}.download .actions{margin-top:20px}}
+
+.hero-carousel{position:relative;border:1px solid #5a486f;border-radius:19px;overflow:hidden;background:linear-gradient(145deg,#292332,#17151e);box-shadow:0 24px 70px #0007;isolation:isolate}
+.hero-carousel::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%,#8f58d633,transparent 58%);pointer-events:none;z-index:1}
+.carousel-stage{position:relative;aspect-ratio:1.52/1;display:grid;place-items:center;padding:16px}
+.carousel-slide{position:absolute;inset:16px;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateX(18px) scale(.985);transition:opacity .55s ease,transform .55s ease,visibility .55s}
+.carousel-slide.active{opacity:1;visibility:visible;transform:translateX(0) scale(1)}
+.carousel-slide img{width:100%;height:100%;object-fit:contain;border-radius:8px;filter:drop-shadow(0 12px 24px #0008)}
+.carousel-caption{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;padding:34px 16px 13px;border-radius:0 0 12px 12px;background:linear-gradient(transparent,#100e18e8);pointer-events:none}
+.carousel-caption strong{display:block;font-size:15px;text-shadow:0 2px 8px #000}.carousel-caption span{display:block;color:#d5cce4;font-size:12px}
+.carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-top:1px solid #ffffff16;background:#17151e}
+.carousel-dots{display:flex;gap:7px;align-items:center;justify-content:center;flex:1}
+.carousel-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#71677f;cursor:pointer;transition:width .2s,background .2s}
+.carousel-dot[aria-current="true"]{width:23px;background:#b58aff}
+.carousel-arrow{width:34px;height:34px;border:1px solid #5c506d;border-radius:9px;background:#25212e;color:white;font-size:19px;line-height:1;cursor:pointer}
+.carousel-arrow:hover,.carousel-arrow:focus-visible{background:#7042ad;outline:2px solid #c6a7ff;outline-offset:2px}
+.carousel-status{color:#bdb4cc;font-size:11px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.carousel-slide{transition:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px}.hero-copy{max-width:760px}.hero-showcase{max-width:760px;width:100%}}@media(max-width:760px){.wrap{width:min(100% - 30px,620px)}.navlinks{display:none}.hero{padding:64px 0 50px}.gallery,.features{grid-template-columns:1fr}.shot.wide{grid-column:auto}.steps{grid-template-columns:repeat(2,1fr)}.section{padding:42px 0}.section-head{display:block}.download{display:block}.download .actions{margin-top:20px}}
 @media(max-width:420px){.steps{grid-template-columns:1fr}}
 </style>
 </head>
@@ -34,23 +51,70 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 34px;colo
 </div></header>
 <main class="wrap">
 <section class="hero">
-  <div class="eyebrow">Designed for photo studios</div>
-  <h1>Make every print<br>look professional.</h1>
-  <p class="lead">Create photo collages, prepare passport photographs and arrange print-ready pages with precise dimensions, rulers, guides and flexible editing tools — all in a focused Windows desktop workspace.</p>
-  <div class="actions"><a class="btn primary" href="https://github.com/aaltafbhat/gi-photo-studio/releases">View latest release</a><a class="btn secondary" href="https://github.com/aaltafbhat/gi-photo-studio">Source repository</a></div>
-  <div class="pills"><span class="pill">Windows desktop</span><span class="pill">Release 5.3.33</span><span class="pill">150 / 300 / 600 DPI</span><span class="pill">Local photo workflow</span></div>
+  <div class="hero-copy">
+    <div class="eyebrow">Designed for photo studios</div>
+    <h1>Make every print<br>look professional.</h1>
+    <p class="lead">Create photo collages, prepare passport photographs and arrange print-ready pages with precise dimensions, rulers, guides and flexible editing tools — all in a focused Windows desktop workspace.</p>
+    <div class="actions"><a class="btn primary" href="https://github.com/aaltafbhat/gi-photo-studio/releases">View latest release</a><a class="btn secondary" href="https://github.com/aaltafbhat/gi-photo-studio">Source repository</a></div>
+    <div class="pills"><span class="pill">Windows desktop</span><span class="pill">Release 5.3.33</span><span class="pill">150 / 300 / 600 DPI</span><span class="pill">Local photo workflow</span></div>
+  </div>
+  <div class="hero-showcase">
+    <div class="hero-carousel" id="heroCarousel" aria-label="GI Photo Studio screenshot slideshow">
+      <div class="carousel-stage">
+        <figure class="carousel-slide active" data-title="Precision editing workspace" data-description="Arrange photo copies, use rulers and fine-tune image properties.">
+          <img src="assets/blankCanvas.jpg" alt="GI Photo Studio editing workspace with passport photo layout, rulers and properties" fetchpriority="high">
+        </figure>
+        <figure class="carousel-slide" data-title="Flexible photo cropping" data-description="Adjust crop position, width and height before placing a photo.">
+          <img src="assets/CropPhoto.jpg" alt="Free crop dialog with adjustable photograph crop controls" loading="lazy">
+        </figure>
+        <figure class="carousel-slide" data-title="Photo enhancement" data-description="Improve portraits while keeping the original photograph available.">
+          <img src="assets/AutoEnhancer.jpg" alt="GI Photo Studio photo enhancement interface" loading="lazy">
+        </figure>
+        <figure class="carousel-slide" data-title="Background removal" data-description="Refine portrait edges and preview the processed result.">
+          <img src="assets/RemoveBackground.jpg" alt="GI Photo Studio background removal interface" loading="lazy">
+        </figure>
+        <figure class="carousel-slide" data-title="GI Print Studio" data-description="Review page proportions, printer selection and calibration before printing.">
+          <img src="assets/PrintPreview.jpg" alt="GI Print Studio printer settings and print preview" loading="lazy">
+        </figure>
+        <figure class="carousel-slide" data-title="Multiple export layouts" data-description="Prepare image output for different photo and page arrangements.">
+          <img src="assets/multileExports.jpg" alt="GI Photo Studio multiple export interface" loading="lazy">
+        </figure>
+        <figure class="carousel-slide" data-title="A dedicated desktop workspace" data-description="A focused application built for everyday photo studio tasks.">
+          <img src="assets/LoadingScreen.jpg" alt="GI Photo Studio desktop application loading screen" loading="lazy">
+        </figure>
+        <div class="carousel-caption" aria-live="polite">
+          <strong id="carouselTitle">Precision editing workspace</strong>
+          <span id="carouselDescription">Arrange photo copies, use rulers and fine-tune image properties.</span>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-arrow" type="button" id="carouselPrev" aria-label="Previous screenshot">‹</button>
+        <div class="carousel-dots" id="carouselDots" aria-label="Choose screenshot">
+          <button class="carousel-dot" type="button" aria-label="Show screenshot 1" aria-current="true"></button>
+          <button class="carousel-dot" type="button" aria-label="Show screenshot 2" aria-current="false"></button>
+          <button class="carousel-dot" type="button" aria-label="Show screenshot 3" aria-current="false"></button>
+          <button class="carousel-dot" type="button" aria-label="Show screenshot 4" aria-current="false"></button>
+          <button class="carousel-dot" type="button" aria-label="Show screenshot 5" aria-current="false"></button>
+          <button class="carousel-dot" type="button" aria-label="Show screenshot 6" aria-current="false"></button>
+          <button class="carousel-dot" type="button" aria-label="Show screenshot 7" aria-current="false"></button>
+        </div>
+        <span class="carousel-status" id="carouselStatus">1 / 7</span>
+        <button class="carousel-arrow" type="button" id="carouselNext" aria-label="Next screenshot">›</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="screenshots">
   <div class="section-head"><div><div class="eyebrow">Inside the application</div><h2>See GI Photo Studio in action</h2></div><p>Real screenshots from the desktop application — from first canvas setup through photo editing and print preview.</p></div>
   <div class="gallery">
-    <figure class="shot wide"><img src="assets/blankCanvas.png" alt="GI Photo Studio workspace and passport photo editor showing a multi-photo page, rulers and properties panel" loading="lazy"><figcaption><strong>Precision editing workspace</strong><span>Arrange photo copies on the page, work with rulers and adjust image properties in the editor.</span></figcaption></figure>
-    <figure class="shot"><img src="assets/CropPhoto.png" alt="Free crop photograph dialog with crop position, width and height controls" loading="lazy"><figcaption><strong>Flexible photo cropping</strong><span>Adjust crop position and dimensions before placing the photograph.</span></figcaption></figure>
-    <figure class="shot"><img src="assets/AutoEnhancer.png" alt="GI Photo Studio photo enhancement controls" loading="lazy"><figcaption><strong>Photo enhancement</strong><span>Improve the appearance of a photograph while preserving the original source image.</span></figcaption></figure>
-    <figure class="shot"><img src="assets/RemoveBackground.png" alt="GI Photo Studio background removal result and refinement controls" loading="lazy"><figcaption><strong>Background removal</strong><span>Refine the subject edge and preview the processed portrait.</span></figcaption></figure>
-    <figure class="shot"><img src="assets/PrintPreview.png" alt="GI Print Studio print preview with printer selection and calibration" loading="lazy"><figcaption><strong>GI Print Studio</strong><span>Review the physical page, printer selection and calibration before printing.</span></figcaption></figure>
-    <figure class="shot"><img src="assets/multileExports.png" alt="GI Photo Studio multiple export layout" loading="lazy"><figcaption><strong>Multiple export layouts</strong><span>Prepare output for different photo and page arrangements.</span></figcaption></figure>
-    <figure class="shot"><img src="assets/LoadingScreen.png" alt="GI Photo Studio application loading screen" loading="lazy"><figcaption><strong>Desktop application</strong><span>A dedicated local workspace for everyday studio tasks.</span></figcaption></figure>
+    <figure class="shot wide"><img src="assets/blankCanvas.jpg" alt="GI Photo Studio workspace and passport photo editor showing a multi-photo page, rulers and properties panel" loading="lazy"><figcaption><strong>Precision editing workspace</strong><span>Arrange photo copies on the page, work with rulers and adjust image properties in the editor.</span></figcaption></figure>
+    <figure class="shot"><img src="assets/CropPhoto.jpg" alt="Free crop photograph dialog with crop position, width and height controls" loading="lazy"><figcaption><strong>Flexible photo cropping</strong><span>Adjust crop position and dimensions before placing the photograph.</span></figcaption></figure>
+    <figure class="shot"><img src="assets/AutoEnhancer.jpg" alt="GI Photo Studio photo enhancement controls" loading="lazy"><figcaption><strong>Photo enhancement</strong><span>Improve the appearance of a photograph while preserving the original source image.</span></figcaption></figure>
+    <figure class="shot"><img src="assets/RemoveBackground.jpg" alt="GI Photo Studio background removal result and refinement controls" loading="lazy"><figcaption><strong>Background removal</strong><span>Refine the subject edge and preview the processed portrait.</span></figcaption></figure>
+    <figure class="shot"><img src="assets/PrintPreview.jpg" alt="GI Print Studio print preview with printer selection and calibration" loading="lazy"><figcaption><strong>GI Print Studio</strong><span>Review the physical page, printer selection and calibration before printing.</span></figcaption></figure>
+    <figure class="shot"><img src="assets/multileExports.jpg" alt="GI Photo Studio multiple export layout" loading="lazy"><figcaption><strong>Multiple export layouts</strong><span>Prepare output for different photo and page arrangements.</span></figcaption></figure>
+    <figure class="shot"><img src="assets/LoadingScreen.jpg" alt="GI Photo Studio application loading screen" loading="lazy"><figcaption><strong>Desktop application</strong><span>A dedicated local workspace for everyday studio tasks.</span></figcaption></figure>
   </div>
 </section>
 
@@ -76,5 +140,44 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 34px;colo
 </section>
 </main>
 <footer class="wrap"><span>© 2026 GI Photo Studio · Built for local desktop workflows.</span><span>Release baseline: v5.3.33</span></footer>
-</body>
-</html>
+
+<script>
+(() => {
+  const root = document.getElementById('heroCarousel');
+  if (!root) return;
+  const slides = [...root.querySelectorAll('.carousel-slide')];
+  const dots = [...root.querySelectorAll('.carousel-dot')];
+  const title = document.getElementById('carouselTitle');
+  const description = document.getElementById('carouselDescription');
+  const status = document.getElementById('carouselStatus');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+  let timer = null;
+
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+    dots.forEach((dot, i) => dot.setAttribute('aria-current', i === current ? 'true' : 'false'));
+    title.textContent = slides[current].dataset.title;
+    description.textContent = slides[current].dataset.description;
+    status.textContent = `${current + 1} / ${slides.length}`;
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() {
+    stop();
+    if (!reducedMotion) timer = setInterval(() => show(current + 1), 4500);
+  }
+  document.getElementById('carouselPrev').addEventListener('click', () => { show(current - 1); start(); });
+  document.getElementById('carouselNext').addEventListener('click', () => { show(current + 1); start(); });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  root.addEventListener('focusin', stop);
+  root.addEventListener('focusout', start);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  show(0);
+  start();
+})();
+</script>
+
+</body></html>
